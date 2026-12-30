@@ -5,12 +5,18 @@ ifneq ($(AGAINST),)
 export MAIN = $(AGAINST)
 endif
 
-.PHONY: check lint documents schema packs bad pack formula
+.PHONY: check lint tree selftest documents schema packs bad bad-run pack formula
 
-check: lint documents formula schema bad packs
+check: lint tree selftest documents formula schema bad packs
 
 lint:
 	@for f in scripts/*.sh; do bash -n "$$f" || exit 1; done
+
+tree:
+	bash scripts/tree.sh
+
+selftest:
+	bash scripts/selftest.sh
 
 documents:
 	bash scripts/documents.sh
@@ -23,6 +29,9 @@ packs:
 
 bad:
 	bash scripts/bad.sh
+
+bad-run:
+	bash scripts/bad.sh --run
 
 pack:
 	@test -n "$(ID)" || { echo "name the pack: make pack ID=<id>" >&2; exit 2; }

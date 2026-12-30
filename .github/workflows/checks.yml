@@ -1,5 +1,6 @@
-# A green check of a pull request counts only when .github/, Makefile and scripts/ are untouched, since a pull request
-# brings its own workflow. No job here has a secret or may write; keep it so, and never use pull_request_target.
+# A green check of a pull request counts only when nothing outside of packs/, cla/ and NOTICE changed, since a pull request
+# brings its own workflow and scripts. No job here has a secret or may write; keep it so, and never use
+# pull_request_target.
 name: Checks
 
 on:
@@ -37,10 +38,14 @@ jobs:
           path: community
           fetch-depth: 0
           persist-credentials: false
-      - name: Take the lock and the packs of the base
-        run: bash scripts/base.sh "$BASE" "$GITHUB_WORKSPACE/main" "$POPCAN_LOCK"
+      - name: Take the lock, the pins and the packs of the base
+        run: bash scripts/base.sh "$BASE" "$GITHUB_WORKSPACE/main" "$POPCAN_LOCK" "$RUNNER_TEMP/siblings.toml"
       - id: siblings
-        run: bash scripts/siblings-refs.sh >> "$GITHUB_OUTPUT"
+        run: |
+          mkdir -p "$RUNNER_TEMP/base/scripts"
+          cp "$RUNNER_TEMP/siblings.toml" "$RUNNER_TEMP/base/siblings.toml"
+          cp scripts/siblings-refs.sh "$RUNNER_TEMP/base/scripts/siblings-refs.sh"
+          bash "$RUNNER_TEMP/base/scripts/siblings-refs.sh" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: popcan-app/formula
@@ -101,8 +106,8 @@ jobs:
           path: community
           fetch-depth: 0
           persist-credentials: false
-      - name: Take the lock and the packs of the base
-        run: bash scripts/base.sh "$BASE" "$GITHUB_WORKSPACE/main" "$POPCAN_LOCK"
+      - name: Take the lock, the pins and the packs of the base
+        run: bash scripts/base.sh "$BASE" "$GITHUB_WORKSPACE/main" "$POPCAN_LOCK" "$RUNNER_TEMP/siblings.toml"
       - name: Fetch Popcan and the image that runs skills
         run: |
           image="$(bash scripts/lock.sh image)"
@@ -116,6 +121,8 @@ jobs:
         run: |
           mapfile -t folders < <(jq -r '.[] | "packs/" + .' <<<"$PACKS")
           bash scripts/quiet.sh "Changed packs" bash scripts/popcan.sh pack check --community --against "$MAIN" "${folders[@]}"
+      - name: Check the checker
+        run: bash scripts/quiet.sh "make bad-run" make bad-run
 
   servers:
     name: Server app
@@ -136,8 +143,8 @@ jobs:
           path: community
           fetch-depth: 0
           persist-credentials: false
-      - name: Take the lock and the packs of the base
-        run: bash scripts/base.sh "$BASE" "$GITHUB_WORKSPACE/main" "$POPCAN_LOCK"
+      - name: Take the lock, the pins and the packs of the base
+        run: bash scripts/base.sh "$BASE" "$GITHUB_WORKSPACE/main" "$POPCAN_LOCK" "$RUNNER_TEMP/siblings.toml"
       - id: lock
         run: |
           commit="$(bash scripts/lock.sh commit)"

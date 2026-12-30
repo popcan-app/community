@@ -24,4 +24,12 @@ GitHub lets nobody approve their own change. With one keeper a required approval
 
 ## 6. Icons (2026-12-30)
 
-Only server apps have an icon, and only when a collection under a free licence has it. Each is named in `from` and in NOTICE. Phone apps show the icon Popcan reads from the installed app.
+Only server apps have an icon, and only when a collection under a free licence has it. Each is named in `from` and in NOTICE. Phone apps show the icon Popcan reads from the installed app. The free licence is for the picture and gives no right to the mark, so a maker who objects is heard and the icon goes; nobody asks each maker before. Rule 7 says the same.
+
+## 7. What voids a green check is everything but packs (2026-12-30)
+
+A list of files that may turn a check green would always miss one: the pins of siblings.toml choose the code of formula, .gitattributes changes what git hands out. So a green check counts only for a change of `packs/`, `cla/` and `NOTICE`. The version of Popcan, the pins and the packs to compare with come from the base commit, read by their objects. Unknown files, links and .gitattributes are refused.
+
+## 8. No result is a failure (2026-12-30)
+
+A machine that ran out of time wrote nothing at night, and nobody heard of it. A pack without a result now gets its issue. Only "unknown", when a registry gave no images, changes nothing. The steps end before their jobs, so that what is there is uploaded.

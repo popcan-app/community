@@ -63,6 +63,7 @@ jobs:
       - name: Lock the newest release
         run: bash scripts/newest.sh > "$GITHUB_WORKSPACE/popcan.lock"
       - name: Check every pack
+        timeout-minutes: 105
         env:
           POPCAN_LOCK: ${{ github.workspace }}/popcan.lock
           PACKS: ${{ needs.list.outputs.packs }}
@@ -75,6 +76,7 @@ jobs:
             echo "$state" > "$GITHUB_WORKSPACE/results/$id.pack.$MACHINE"
           done < <(jq -r '.[]' <<<"$PACKS")
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
         with:
           name: result-packs-${{ matrix.machine }}
           path: results/
@@ -87,7 +89,7 @@ jobs:
     runs-on: ${{ matrix.machine }}
     permissions:
       contents: read
-    timeout-minutes: 60
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       max-parallel: 6
@@ -115,6 +117,7 @@ jobs:
           working_directory: popcan
           cache: false
       - name: Try the newest images
+        timeout-minutes: 75
         env:
           APP: ${{ matrix.app }}
           MACHINE: ${{ matrix.machine }}
@@ -130,6 +133,7 @@ jobs:
           esac
           echo "$state" > "$GITHUB_WORKSPACE/results/$APP.server.$MACHINE"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
         with:
           name: result-server-${{ matrix.app }}-${{ matrix.machine }}
           path: results/
