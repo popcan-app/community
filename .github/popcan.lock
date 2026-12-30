@@ -1,7 +1,7 @@
 # The Popcan that checks this repository. Pull requests are checked with the lines of main, never with their own.
-# image:  ghcr.io/popcan-app/popcan@sha256:..., a release that has the command "popcan pack"
+# image:  ghcr.io/popcan-app/popcan@sha256:..., one that has the command "popcan pack"
 # runner: the image Popcan runs skills in, without a network
 # commit: the commit of popcan-app/popcan whose machine test installs the server apps
-image =
+image = ghcr.io/popcan-app/popcan@sha256:9944b834ec20ad9b2feb8e2cc79e2c2392a93852024590c0eac85934ea3522b9
 runner = ghcr.io/popcan-app/agents@sha256:7f9d5f176d8468912421fa1a8a7f75bbbf04c3284ecb1caeb71739ba5fbbb69e
-commit =
+commit = 46fbafa8e77139c6196bc3f7ef2b91638e8885ba

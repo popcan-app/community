@@ -15,7 +15,7 @@
 
 ## Phases
 
-1. The repository, its rules and checks, the server apps of Popcan as the first packs: written, not published.
-2. A release of Popcan with `popcan pack`; its image and commit go into `.github/popcan.lock`. Until then `make check` stops with a sentence that says so: open.
-3. The settings of [SETTINGS.md](SETTINGS.md), then the repository becomes public: open.
+1. The repository, its rules and checks, the server apps of Popcan as the first packs: done.
+2. A Popcan with `popcan pack`; its image and commit are in `.github/popcan.lock`: done.
+3. The settings of [SETTINGS.md](SETTINGS.md), then the repository becomes public: done.
 4. The first packs for phone apps, by people who use those apps: open.
