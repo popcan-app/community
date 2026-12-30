@@ -33,3 +33,7 @@ A list of files that may turn a check green would always miss one: the pins of s
 ## 8. No result is a failure (2026-12-30)
 
 A machine that ran out of time wrote nothing at night, and nobody heard of it. A pack without a result now gets its issue. Only "unknown", when a registry gave no images, changes nothing. The steps end before their jobs, so that what is there is uploaded.
+
+## 9. What came from Popcan is under Apache-2.0 here (2026-12-30)
+
+`packs/`, `testdata/` and `schema/pack.schema.json` came from Popcan, which is under PolyForm Shield 1.0.0. The rights holder decided that these files are under Apache-2.0 here and in the copy Popcan carries: people can mend and share packs only under a licence that lets them. No code of Popcan is among them, and its licence stays as it is.
