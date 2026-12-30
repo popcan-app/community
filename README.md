@@ -19,7 +19,7 @@ Other people made these packs. Checks and a person find many mistakes, but not e
 2. Press **Share**. Popcan collects the files, records a test, replaces everything personal with invented text and shows you what becomes public. Read that page slowly.
 3. Send it to your copy (fork) of this repository and press Create on the page that opens.
 
-You can also write a pack by hand: [AGENTS.md](AGENTS.md) shows the folders and works for people too. The rules fit on one page: [RULES.md](RULES.md). The first time you also accept the [contributor agreement](CLA.md) with one small file; [CONTRIBUTING.md](CONTRIBUTING.md) shows it.
+You can also write a pack by hand: [AGENTS.md](AGENTS.md) shows the folders, the checks and how to send it, and works for people too. The rules fit on one page: [RULES.md](RULES.md). The first time you also accept the [contributor agreement](CLA.md) with one small file; [CONTRIBUTING.md](CONTRIBUTING.md) shows it.
 
 One keeper reads every change, so it may take a while. Nobody has to wait: your fork is a source of its own, and friends can add its address in their Popcan at once.
 
