@@ -1,0 +1,163 @@
+# Every pack with the newest Popcan and the newest images, on both processors. One issue stays open for each pack that
+# fails. The job that writes issues runs no pack and trusts nothing it reads: names and states are checked first.
+name: Night
+
+on:
+  schedule:
+    - cron: "17 1 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: night
+
+defaults:
+  run:
+    shell: bash
+    working-directory: community
+
+env:
+  MISE_TRUSTED_CONFIG_PATHS: ${{ github.workspace }}/popcan
+
+jobs:
+  list:
+    name: List the packs
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    timeout-minutes: 5
+    outputs:
+      packs: ${{ steps.list.outputs.packs }}
+      servers: ${{ steps.list.outputs.servers }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: community
+          persist-credentials: false
+      - id: list
+        run: |
+          packs="$(bash scripts/changed.sh)"
+          servers="$(bash scripts/changed.sh --server)"
+          {
+            echo "packs=$(jq -Rnc '[inputs | select(length > 0)]' <<<"$packs")"
+            echo "servers=$(jq -Rnc '[inputs | select(length > 0)]' <<<"$servers")"
+          } >> "$GITHUB_OUTPUT"
+
+  packs:
+    name: Packs on ${{ matrix.machine }}
+    needs: list
+    runs-on: ${{ matrix.machine }}
+    permissions:
+      contents: read
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        machine: [ubuntu-24.04, ubuntu-24.04-arm]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: community
+          persist-credentials: false
+      - name: Lock the newest release
+        run: bash scripts/newest.sh > "$GITHUB_WORKSPACE/popcan.lock"
+      - name: Check every pack
+        env:
+          POPCAN_LOCK: ${{ github.workspace }}/popcan.lock
+          PACKS: ${{ needs.list.outputs.packs }}
+          MACHINE: ${{ matrix.machine }}
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/results"
+          while IFS= read -r id; do
+            state=good
+            bash scripts/quiet.sh "$id" bash scripts/popcan.sh pack check --community "packs/$id" || state=bad
+            echo "$state" > "$GITHUB_WORKSPACE/results/$id.pack.$MACHINE"
+          done < <(jq -r '.[]' <<<"$PACKS")
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: result-packs-${{ matrix.machine }}
+          path: results/
+          retention-days: 7
+
+  servers:
+    name: ${{ matrix.app }} on ${{ matrix.machine }}
+    needs: list
+    if: needs.list.outputs.servers != '[]'
+    runs-on: ${{ matrix.machine }}
+    permissions:
+      contents: read
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        app: ${{ fromJSON(needs.list.outputs.servers) }}
+        machine: [ubuntu-24.04, ubuntu-24.04-arm]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: community
+          persist-credentials: false
+      - id: newest
+        run: |
+          bash scripts/newest.sh > "$GITHUB_WORKSPACE/popcan.lock"
+          commit="$(POPCAN_LOCK="$GITHUB_WORKSPACE/popcan.lock" bash scripts/lock.sh commit)"
+          echo "commit=$commit" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: popcan-app/popcan
+          ref: ${{ steps.newest.outputs.commit }}
+          path: popcan
+          persist-credentials: false
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+        with:
+          working_directory: popcan
+          cache: false
+      - name: Try the newest images
+        env:
+          APP: ${{ matrix.app }}
+          MACHINE: ${{ matrix.machine }}
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/results"
+          status=0
+          bash scripts/quiet.sh "$APP" mise exec -C "$GITHUB_WORKSPACE/popcan" -- \
+            bash "$GITHUB_WORKSPACE/popcan/scripts/it-shelf.sh" --newer --packs "$GITHUB_WORKSPACE/community/packs" "$APP" || status=$?
+          case "$status" in
+            0) state=good ;;
+            75) state=unknown ;;
+            *) state=bad ;;
+          esac
+          echo "$state" > "$GITHUB_WORKSPACE/results/$APP.server.$MACHINE"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: result-server-${{ matrix.app }}-${{ matrix.machine }}
+          path: results/
+          retention-days: 7
+
+  issues:
+    name: Issues
+    needs: [packs, servers]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: read
+      issues: write
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: community
+          persist-credentials: false
+      - name: Fetch the results
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/results"
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --pattern 'result-*' --dir "$RUNNER_TEMP/results" ||
+            echo "no results to read"
+      - name: Open and close issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/issues.sh "$RUNNER_TEMP/results"

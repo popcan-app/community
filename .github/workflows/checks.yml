@@ -1,0 +1,182 @@
+# A green check of a pull request counts only when .github/, Makefile and scripts/ are untouched, since a pull request
+# brings its own workflow. No job here has a secret or may write; keep it so, and never use pull_request_target.
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions: {}
+
+concurrency:
+  group: checks-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: bash
+    working-directory: community
+
+env:
+  BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+  POPCAN_LOCK: ${{ github.workspace }}/popcan.lock
+  MISE_TRUSTED_CONFIG_PATHS: ${{ github.workspace }}/formula
+  GOWORK: "off"
+
+jobs:
+  gate:
+    name: make check
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: community
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Take the lock and the packs of the base
+        run: bash scripts/base.sh "$BASE" "$GITHUB_WORKSPACE/main" "$POPCAN_LOCK"
+      - id: siblings
+        run: bash scripts/siblings-refs.sh >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: popcan-app/formula
+          ref: ${{ steps.siblings.outputs.formula }}
+          path: formula
+          persist-credentials: false
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+        with:
+          working_directory: formula
+          cache: false
+      - name: Build formula
+        working-directory: formula
+        run: |
+          mkdir -p "$RUNNER_TEMP/bin"
+          mise exec -- go build -o "$RUNNER_TEMP/bin/formula" ./cmd/formula
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - name: Fetch Popcan
+        run: |
+          image="$(bash scripts/lock.sh image)"
+          docker pull -q "$image"
+      - run: bash scripts/quiet.sh "make check" bash scripts/offline.sh make check AGAINST="$GITHUB_WORKSPACE/main"
+
+  changed:
+    name: Changed packs
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    timeout-minutes: 5
+    outputs:
+      packs: ${{ steps.list.outputs.packs }}
+      servers: ${{ steps.list.outputs.servers }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: community
+          fetch-depth: 0
+          persist-credentials: false
+      - id: list
+        run: |
+          packs="$(bash scripts/changed.sh "$BASE")"
+          servers="$(bash scripts/changed.sh --server "$BASE")"
+          {
+            echo "packs=$(jq -Rnc '[inputs | select(length > 0)]' <<<"$packs")"
+            echo "servers=$(jq -Rnc '[inputs | select(length > 0)]' <<<"$servers")"
+          } >> "$GITHUB_OUTPUT"
+
+  packs:
+    name: Packs
+    needs: changed
+    if: needs.changed.outputs.packs != '[]'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: community
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Take the lock and the packs of the base
+        run: bash scripts/base.sh "$BASE" "$GITHUB_WORKSPACE/main" "$POPCAN_LOCK"
+      - name: Fetch Popcan and the image that runs skills
+        run: |
+          image="$(bash scripts/lock.sh image)"
+          runner="$(bash scripts/lock.sh runner)"
+          docker pull -q "$image"
+          docker pull -q "$runner"
+      - name: Check them whole
+        env:
+          MAIN: ${{ github.workspace }}/main
+          PACKS: ${{ needs.changed.outputs.packs }}
+        run: |
+          mapfile -t folders < <(jq -r '.[] | "packs/" + .' <<<"$PACKS")
+          bash scripts/quiet.sh "Changed packs" bash scripts/popcan.sh pack check --community --against "$MAIN" "${folders[@]}"
+
+  servers:
+    name: Server app
+    needs: changed
+    if: github.event_name == 'pull_request' && needs.changed.outputs.servers != '[]'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        app: ${{ fromJSON(needs.changed.outputs.servers) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: community
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Take the lock and the packs of the base
+        run: bash scripts/base.sh "$BASE" "$GITHUB_WORKSPACE/main" "$POPCAN_LOCK"
+      - id: lock
+        run: |
+          commit="$(bash scripts/lock.sh commit)"
+          echo "commit=$commit" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: popcan-app/popcan
+          ref: ${{ steps.lock.outputs.commit }}
+          path: popcan
+          persist-credentials: false
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+        env:
+          MISE_TRUSTED_CONFIG_PATHS: ${{ github.workspace }}/popcan
+        with:
+          working_directory: popcan
+          cache: false
+      - name: Install, sign in, write, copy, update, remove
+        env:
+          APP: ${{ matrix.app }}
+          MISE_TRUSTED_CONFIG_PATHS: ${{ github.workspace }}/popcan
+        run: >-
+          bash scripts/quiet.sh "$APP" mise exec -C "$GITHUB_WORKSPACE/popcan" --
+          bash "$GITHUB_WORKSPACE/popcan/scripts/it-shelf.sh"
+          --packs "$GITHUB_WORKSPACE/community/packs" --before "$GITHUB_WORKSPACE/main/packs" "$APP"
+
+  cla:
+    name: Contributor agreement
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: community
+          fetch-depth: 2
+          persist-credentials: false
+      - env:
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          PR_ASSOCIATION: ${{ github.event.pull_request.author_association }}
+        run: bash scripts/check-cla.sh
