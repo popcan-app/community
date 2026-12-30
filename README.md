@@ -1,0 +1,38 @@
+# Community
+
+Packs that people share for [Popcan](https://popcan.app).
+
+Popcan gives you an Android phone and other apps on a server of your own, and lets you and your agents use them. A **pack** teaches it one app: a skill that reads your promos, a widget with your next parcel, or a whole app for your server that sets itself up. You add a pack with one press. Before that Popcan shows what the pack can do, and it works that out from the code, not from the words of its author.
+
+## Use a pack
+
+Open **Apps** in Popcan. Packs of this repository are there already; you need no account and nothing from this page.
+
+- "Checked by Popcan" stands on apps for your server. A machine installed that version, signed in, wrote something and read it again.
+- "Community" stands on packs for phone apps. Their authors tried them with their own accounts, and nobody else opened those apps.
+
+Other people made these packs. Checks and a person find many mistakes, but not every bad intention, and you add them at your own risk.
+
+## Share one
+
+1. Build it in your own Popcan, alone or with an agent, and use it for a while.
+2. Press **Share**. Popcan collects the files, records a test, replaces everything personal with invented text and shows you what becomes public. Read that page slowly.
+3. Send it to your copy (fork) of this repository and press Create on the page that opens.
+
+You can also write a pack by hand: [AGENTS.md](AGENTS.md) shows the folders and works for people too. The rules fit on one page: [RULES.md](RULES.md). The first time you also accept the [contributor agreement](CLA.md) with one small file; [CONTRIBUTING.md](CONTRIBUTING.md) shows it.
+
+One keeper reads every change, so it may take a while. Nobody has to wait: your fork is a source of its own, and friends can add its address in their Popcan at once.
+
+## Mend one
+
+An app changed and a pack no longer works? Anybody may mend it. Raise `version` by one, say in `news` what is new and send it. You do not have the app? Send it all the same and say so; somebody who has it will try it.
+
+## Something is wrong
+
+- A mistake: open an issue with the name of the pack, its version and the version of the app. No screenshots with private data, please.
+- Something dangerous or private: tell us [privately](SECURITY.md).
+- You make an app and do not want a pack for it here: write to us the same way, and we listen.
+
+## Licence
+
+Everything here is under the [Apache License 2.0](LICENSE), except what a pack names in `from`, which keeps its own; [NOTICE](NOTICE) lists the icons. The apps themselves are not here and have licences of their own. Their names and logos belong to their makers, who have no part in these packs.
