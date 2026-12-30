@@ -4,7 +4,7 @@ What the keeper sets at GitHub before the first stranger comes. None of it can b
 
 ## Before the repository becomes public
 
-1. **Organization**: two-factor sign-in is required. A team `keepers` exists with the one who merges; nobody else may write.
+1. **Organization**: two-factor sign-in is required. Only the keeper may write.
 2. **Actions, General**
    - Approval for running workflows: all external contributors.
    - Workflow permissions: read. "Allow GitHub Actions to create and approve pull requests" is off.
