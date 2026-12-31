@@ -40,6 +40,9 @@ jobs:
           persist-credentials: false
       - name: Take the lock, the pins and the packs of the base
         run: bash scripts/base.sh "$BASE" "$GITHUB_WORKSPACE/main" "$POPCAN_LOCK" "$RUNNER_TEMP/siblings.toml"
+      - name: A push to main is checked with its own lock
+        if: github.event_name == 'push'
+        run: cp .github/popcan.lock "$POPCAN_LOCK"
       - id: siblings
         run: |
           mkdir -p "$RUNNER_TEMP/base/scripts"
@@ -108,6 +111,9 @@ jobs:
           persist-credentials: false
       - name: Take the lock, the pins and the packs of the base
         run: bash scripts/base.sh "$BASE" "$GITHUB_WORKSPACE/main" "$POPCAN_LOCK" "$RUNNER_TEMP/siblings.toml"
+      - name: A push to main is checked with its own lock
+        if: github.event_name == 'push'
+        run: cp .github/popcan.lock "$POPCAN_LOCK"
       - name: Fetch Popcan and the image that runs skills
         run: |
           image="$(bash scripts/lock.sh image)"
