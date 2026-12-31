@@ -17,7 +17,7 @@ Other people made these packs. Checks and a person find many mistakes, but not e
 
 ### Photos
 
-- [Immich](packs/immich/README.md): Keeps your photos and videos, and finds them by place, face or what is in them.
+- [Immich](packs/immich/README.md): Keeps your photos and videos, and finds them by place, face or what is in them. With parts: Find people and things.
 
 ### Films
 

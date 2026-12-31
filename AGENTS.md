@@ -87,6 +87,8 @@ x-popcan:
 
 `needs: [a, b]` says that at least one of these parts has to be on. `$PopcanPart_lending` is `true` or `false`, for a program that must be told.
 
+**Pages.** A solution may have a page for each program: `x-popcan.first: none`, and `x-popcan.pages` with the service, its `port` and a `title`. Only programs whose own sign-in can be switched off may do that: Popcan is the lock then. `at` in a request of `test.json` or in a setting names the service whose page it asks.
+
 **Folders.** `x-popcan.folders` names folders inside a mounted shared one that have to be there before the start, by their agreed names.
 
 `setup.yaml` has `signin`, how people get in with their Popcan, and `settings`, what Popcan sets up once. A setting asks with `check` whether it is done, and leaves alone what `there` finds.
@@ -108,12 +110,13 @@ A request has:
 | --- | --- |
 | `method`, `path` | such as `GET` and `/api/notes`; the path begins at the address of the app |
 | `heads` | its headers |
+| `at` | the service of another page; while its part is off, the request is left out |
 | `body` or `form` | a text, or fields sent as a form |
 | `status` | the number that has to come back |
 | `has` | texts that must be in the answer |
 | `keep` | names for parts of the answer: `{"token": "Auth=(\\S+)"}` keeps what the brackets find, and `{token}` stands for it in later requests |
 
-`{login}`, `{password}` and `{address}` come from Popcan. [packs/freshrss/test.json](packs/freshrss/test.json) shows most of it, [packs/immich/test.json](packs/immich/test.json) has `first`.
+`{login}`, `{password}` and `{address}` come from Popcan. [packs/freshrss/test.json](packs/freshrss/test.json) shows most of it, [packs/immich/test.json](packs/immich/test.json) has `first`. An app without accounts (`first: none`) has only `write` and `read`, and may put a password that Popcan made, as `{sonarr_key}`, into `heads`, `body` or `form`. An app with parts is tried with everything off first, and then each is switched on, off and on again.
 
 ## Send it
 
