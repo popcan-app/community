@@ -9,6 +9,7 @@ server:
   purpose: notes
   download:
     notes: 1
+    long-long-long-long-long-long-long-long-long-long-name: 0
   disk: 2
   processors:
     - amd64

@@ -13,3 +13,4 @@ x-popcan:
   web:
     service: notes
     port: 8080
+    title: Notes
