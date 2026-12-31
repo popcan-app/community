@@ -5,7 +5,7 @@ ifneq ($(AGAINST),)
 export MAIN = $(AGAINST)
 endif
 
-.PHONY: check lint tree selftest documents schema packs bad bad-run pack formula
+.PHONY: check lint tree selftest documents schema packs bad bad-run pack readme lists formula
 
 check: lint tree selftest documents formula schema bad packs
 
@@ -36,6 +36,15 @@ bad-run:
 pack:
 	@test -n "$(ID)" || { echo "name the pack: make pack ID=<id>" >&2; exit 2; }
 	bash scripts/popcan.sh pack check --community $(if $(AGAINST),--against $(AGAINST)) "packs/$(ID)"
+
+readme:
+	@test -n "$(ID)" || { echo "name the pack: make readme ID=<id>" >&2; exit 2; }
+	@test -n "$(POPCAN)" || { echo "set POPCAN to the path of the program popcan: the image cannot write here" >&2; exit 2; }
+	"$(POPCAN)" pack readme "packs/$(ID)"
+
+lists:
+	@test -n "$(POPCAN)" || { echo "set POPCAN to the path of the program popcan: the image cannot write here" >&2; exit 2; }
+	"$(POPCAN)" pack readme --lists .
 
 formula:
 	@if command -v formula >/dev/null 2>&1; then formula check "$(CURDIR)"; \

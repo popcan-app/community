@@ -13,6 +13,58 @@ Open **Apps** in Popcan. Packs of this repository are there already; you need no
 
 Other people made these packs. Checks and a person find many mistakes, but not every bad intention, and you add them at your own risk.
 
+<!-- packs: written by Popcan, do not edit -->
+
+### Photos
+
+- [Immich](packs/immich/README.md): Keeps your photos and videos, and finds them by place, face or what is in them.
+
+### Films
+
+- [Jellyfin](packs/jellyfin/README.md): Plays your films and series in the browser.
+
+### Files
+
+- [Nextcloud](packs/nextcloud/README.md): Keeps your files, calendars and contacts, and opens them in any browser.
+
+### Documents
+
+- [Paperless-ngx](packs/paperless/README.md): Reads your scanned papers, so that you find each one by a word in it.
+
+### Audiobooks
+
+- [Audiobookshelf](packs/audiobookshelf/README.md): Plays your audiobooks and podcasts, and remembers where you stopped.
+
+### Music
+
+- [Navidrome](packs/navidrome/README.md): Plays your own music in the browser.
+
+### Shares
+
+- [FileBrowser](packs/filebrowser/README.md): Shows the shared folders of this server, so that you can put films, music and books into them.
+
+### Recipes
+
+- [Mealie](packs/mealie/README.md): Collects your recipes, plans the week and writes the shopping list.
+
+### Notes
+
+- [Memos](packs/memos/README.md): Keeps short notes, as quick as a message to yourself.
+
+### News
+
+- [FreshRSS](packs/freshrss/README.md): Collects what is new on the sites you follow, on one page without advertising.
+
+### Bookmarks
+
+- [Karakeep](packs/karakeep/README.md): Keeps links, texts and pictures, and finds them again.
+
+### Passwords
+
+- [Vaultwarden](packs/vaultwarden/README.md): Keeps your passwords on a page of your own server.
+
+<!-- end of packs -->
+
 ## Share one
 
 1. Build it in your own Popcan, alone or with an agent, and use it for a while.

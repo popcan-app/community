@@ -16,6 +16,6 @@ while IFS= read -r id; do
   [ -n "$id" ] || continue
   [ -d "packs/$id" ] || continue
   [[ $id =~ ^[a-z0-9][a-z0-9-]{0,63}$ ]] || { echo "changed: packs/ has a folder whose name no pack can have" >&2; exit 1; }
-  [ -z "$server" ] || [ -d "packs/$id/files/server/$id" ] || continue
+  [ -z "$server" ] || [ -f "packs/$id/compose.yaml" ] || continue
   printf '%s\n' "$id"
 done <<<"$list"

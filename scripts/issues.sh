@@ -26,7 +26,7 @@ for dir in packs/*/; do
   [[ $id =~ ^[a-z0-9][a-z0-9-]{0,63}$ ]] || continue
   good=0 bad=()
   kinds=(pack)
-  [ ! -d "packs/$id/files/server/$id" ] || kinds=(pack server)
+  [ ! -f "packs/$id/compose.yaml" ] || kinds=(pack server)
   for kind in "${kinds[@]}"; do
     for machine in ubuntu-24.04 ubuntu-24.04-arm; do
       file="$(find "$results" -type f -name "$id.$kind.$machine" | head -n 1)"

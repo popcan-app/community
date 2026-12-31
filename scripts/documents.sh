@@ -12,7 +12,7 @@ done
 
 for f in *.md docs/*.md packs/*/README.md; do
   [ -f "$f" ] || continue
-  case "$f" in CLAUDE.md | docs/RULES.md | CLA.md | CONTRIBUTING.md) form= ;; *) form=1 ;; esac
+  case "$f" in CLAUDE.md | docs/RULES.md | CLA.md | CONTRIBUTING.md | packs/*) form= ;; *) form=1 ;; esac
   if [ -n "$form" ]; then
     [ "$(head -n 1 "$f" | cut -c1-2)" = "# " ] || say "$f does not begin with a title"
     [ -z "$(tail -c 1 "$f")" ] || say "$f does not end with a new line"
