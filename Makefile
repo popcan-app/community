@@ -39,12 +39,10 @@ pack:
 
 readme:
 	@test -n "$(ID)" || { echo "name the pack: make readme ID=<id>" >&2; exit 2; }
-	@test -n "$(POPCAN)" || { echo "set POPCAN to the path of the program popcan: the image cannot write here" >&2; exit 2; }
-	"$(POPCAN)" pack readme "packs/$(ID)"
+	bash scripts/popcan.sh pack readme "packs/$(ID)"
 
 lists:
-	@test -n "$(POPCAN)" || { echo "set POPCAN to the path of the program popcan: the image cannot write here" >&2; exit 2; }
-	"$(POPCAN)" pack readme --lists .
+	bash scripts/popcan.sh pack readme --lists .
 
 formula:
 	@if command -v formula >/dev/null 2>&1; then formula check "$(CURDIR)"; \

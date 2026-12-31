@@ -37,3 +37,15 @@ A machine that ran out of time wrote nothing at night, and nobody heard of it. A
 ## 9. What came from Popcan is under Apache-2.0 here (2026-12-30)
 
 `packs/`, `testdata/` and `schema/pack.schema.json` came from Popcan, which is under PolyForm Shield 1.0.0. The rights holder decided that these files are under Apache-2.0 here and in the copy Popcan carries: people can mend and share packs only under a licence that lets them. No code of Popcan is among them, and its licence stays as it is.
+
+## 10. A pack is one flat folder (2026-12-31)
+
+The name of an app stood three times in one path, and a stranger had to open four folders to see what runs. Now each file at the top has one job and a name that says it. There are no folders for categories: the purpose stands in `pack.yaml`, and a pack that changes it keeps its address. The old tree is refused, not read.
+
+## 11. READMEs are made (2026-12-31, amends 7)
+
+A README written by hand said other sizes and less than the header, and nobody saw it. Popcan makes it from the files of the pack, and the check refuses an old one. What is missing goes into `steps` or `know`, where people see it in Popcan too. The lists in the front README and in NOTICE are made as well, but by the keeper after a merge: else two pull requests would always change the same lines. So a pull request with a pack changes only `packs/` and `cla/`, and a green check counts for nothing else.
+
+## 12. One pack may be a solution (2026-12-31)
+
+Some programs are only useful together and need each other's keys. As packs of their own people would have to join them by hand. They are one pack with parts that can be switched on and off. The three questions in RULES.md say where the line is.

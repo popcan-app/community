@@ -1,4 +1,4 @@
-<!-- Keep to one app. What is written here is public. -->
+<!-- Keep to one pack. What is written here is public. -->
 
 **What it does, or what changed**
 

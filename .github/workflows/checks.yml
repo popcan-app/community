@@ -1,5 +1,5 @@
-# A green check of a pull request counts only when nothing outside of packs/, cla/ and NOTICE changed, since a pull request
-# brings its own workflow and scripts. No job here has a secret or may write; keep it so, and never use
+# A green check of a pull request counts only when nothing outside of packs/ and cla/ changed, since a pull request brings
+# its own workflow and scripts. No job here has a secret or may write; keep it so, and never use
 # pull_request_target.
 name: Checks
 

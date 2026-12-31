@@ -2,7 +2,7 @@
 
 Packs that people share for [Popcan](https://popcan.app).
 
-Popcan gives you an Android phone and other apps on a server of your own, and lets you and your agents use them. A **pack** teaches it one app: a skill that reads your promos, a widget with your next parcel, or a whole app for your server that sets itself up. You add a pack with one press. Before that Popcan shows what the pack can do, and it works that out from the code, not from the words of its author.
+Popcan gives you an Android phone and other apps on a server of your own, and lets you and your agents use them. A **pack** teaches it something new: a skill that reads your promos, a widget with your next parcel, or a whole app for your server that sets itself up. You add a pack with one press. Before that Popcan shows what the pack can do, and it works that out from the code, not from the words of its author.
 
 ## Use a pack
 
@@ -71,7 +71,7 @@ Other people made these packs. Checks and a person find many mistakes, but not e
 2. Press **Share**. Popcan collects the files, records a test, replaces everything personal with invented text and shows you what becomes public. Read that page slowly.
 3. Send it to your copy (fork) of this repository and press Create on the page that opens.
 
-You can also write a pack by hand: [AGENTS.md](AGENTS.md) shows the folders, the checks and how to send it, and works for people too. The rules fit on one page: [RULES.md](RULES.md). The first time you also accept the [contributor agreement](CLA.md) with one small file; [CONTRIBUTING.md](CONTRIBUTING.md) shows it.
+You can also write a pack by hand. Its folder is flat, and each file has one job; [memos](packs/memos) is a small one to look at. [AGENTS.md](AGENTS.md) shows the files, the checks and how to send it, and works for people too. The rules fit on one page: [RULES.md](RULES.md). The first time you also accept the [contributor agreement](CLA.md) with one small file; [CONTRIBUTING.md](CONTRIBUTING.md) shows it.
 
 One keeper reads every change, so it may take a while. Nobody has to wait: your fork is a source of its own, and friends can add its address in their Popcan at once.
 

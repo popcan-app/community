@@ -17,11 +17,12 @@ What the keeper sets at GitHub before the first stranger comes. None of it can b
 
 ## With each pull request
 
-1. Before the click that starts the checks: does it change anything outside of `packs/`, `cla/` and `NOTICE`? Then a green check means nothing. Ask for a pull request without that.
+1. Before the click that starts the checks: does it change anything outside of `packs/` and `cla/`? Then a green check means nothing. Ask for a pull request without that.
 2. Read "what it can do" in the summary of the job, and what the job asks a person to look at.
 3. Mail, messages, codes, the shell, payments: read the code twice, with an agent beside you. The agent advises, it approves nothing.
 4. A change by somebody who is no author: ask the authors named in the pack. After 14 days without an answer you decide.
 5. Merge, and look at the checks of `main` after it.
+6. Is the pack new, or has it another name, sentence, purpose or icon? Then run `make lists` and commit what it changed in `README.md` and `NOTICE`. The night fails while they are old.
 
 ## To take a version back
 

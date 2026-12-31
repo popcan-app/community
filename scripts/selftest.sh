@@ -34,6 +34,27 @@ ln -s README.md "$copy/link"
 git_ add link
 ! bash "$copy/scripts/tree.sh" 2>/dev/null || wrong "tree lets a link through"
 
+made() {
+  printf '# A\n\n[b](%s)\n' "$1" >"$copy/packs/memos/README.md"
+  bash "$copy/scripts/documents.sh" 2>/dev/null
+}
+made ../jellyfin/README.md || wrong "documents refuses a link to the pack beside"
+! made ../../LICENSE || wrong "documents lets a pack link the files above"
+! made ../nobody/README.md || wrong "documents lets a link to no pack through"
+
+runs() {
+  : >"$work/ran"
+  POPCAN= MAIN= PATH="$work/bin:$PATH" RAN="$work/ran" bash "$copy/scripts/popcan.sh" "$@"
+  grep -q "$copy:$copy:ro " "$work/ran" && echo reads || echo writes
+}
+mkdir -p "$work/bin"
+printf '#!/bin/sh\necho "$@" >>"$RAN"\n' >"$work/bin/docker"
+chmod +x "$work/bin/docker"
+[ "$(runs pack readme packs/memos)" = writes ] || wrong "the image cannot write a README"
+for how in "readme --check packs/memos" "readme --check --lists ." "check --static packs/readme" schema; do
+  [ "$(runs pack $how)" = reads ] || wrong "pack $how may write here"
+done
+
 night() { DRY=1 OPEN="${1:-}" GITHUB_REPOSITORY=popcan-app/community bash "$copy/scripts/issues.sh" "$work/results"; }
 mkdir "$work/results"
 ! night >/dev/null 2>&1 || wrong "a night without any result is good"

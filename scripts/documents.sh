@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Checks the form of the documents and that every link to a file of this repository leads somewhere.
+# Checks the form of the documents and that every link to a file of this repository leads somewhere. The README of a pack is
+# made and has its own form; it may lead to the README of a pack beside it and to nothing else outside.
 set -euo pipefail
 export LC_ALL=C
 cd "$(dirname "$0")/.."
@@ -27,7 +28,7 @@ for f in *.md docs/*.md packs/*/README.md; do
     esac
     at="$(dirname "$f")/${link%%#*}"
     [ -e "$at" ] || say "$f links $link, which is not there"
-    case "$f" in packs/*) case "$link" in *..*) say "$f links $link outside of its pack" ;; esac ;; esac
+    case "$f" in packs/*) [[ $link != *..* || $link =~ ^\.\./[a-z0-9-]+/README\.md$ ]] || say "$f links $link outside of its pack" ;; esac
   done < <(awk '/^```/ { code = !code; next } !code' "$f" | sed 's/`[^`]*`//g' | grep -oE '\]\([^) ]*' | cut -c3- || true)
 done
 exit "$failed"
