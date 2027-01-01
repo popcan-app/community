@@ -141,7 +141,7 @@ A request has:
 
 **A new pack.** Look in `packs/` first: when the app has a pack, mend it. Keep to one app, or ask the three questions at the top of [RULES.md](RULES.md). Put what differs between people into `settings.ts`, not into the code. Find things by resource id before text, and set a checkpoint after each step. Give each function one job and a return value, because a take of a function that returns nothing tests almost nothing. Mark what pays, sends or deletes. Start with `version: 1`.
 
-**A mend.** Change as little as you can. Raise `version` by one, whatever you changed, and write `news` for the people who use it. Migrations that exist stay as they are; add a new one. Add your person as an author only if they want that.
+**A mend.** Change as little as you can. Raise `version` by one over the version in `main`, whatever you changed and in however many commits, and write `news` for the people who use it. Migrations that exist stay as they are; add a new one. Add your person as an author only if they want that.
 
 **A new version of an app.** Run each function once with the new version and record its take in Popcan. Keep two takes for a function: the oldest version that still works and the newest. If the old one cannot pass, raise `app.from` and remove it. `app.tried` has to say what the takes say. Without the app, change the code, leave the takes and write "needs a try" in the pull request.
 
