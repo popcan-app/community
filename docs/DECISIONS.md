@@ -57,3 +57,7 @@ Several programs have several logos, and the logo of one would say that the pack
 ## 14. Films and series brings no sources (2027-01-01)
 
 The programs in `films-and-series` are often used for what people may not have. The pack adds no search source, no account and no list, says that people answer for what they fetch, and has both ways to download off until somebody chooses one. Programs that get around a lock or a captcha stay out. Its three programs that count their use for their makers are told not to.
+
+## 15. Packs name their alternatives (2027-01-02, ordered by the owner)
+
+Two apps for one job are no second pack for the same app, and people want to compare them. `similar` in `pack.yaml` names the other pack and says in one sentence how this one differs. One side is enough, so that nobody has to change a pack of somebody else. The sentence is shown only on the page of the pack it stands in, and has to be fair to both. Of the packs that were here only Paperless-ngx got one, for Papra. The others share a part, such as Nextcloud and FileBrowser, or Jellyfin and Navidrome, but their packs do different jobs.

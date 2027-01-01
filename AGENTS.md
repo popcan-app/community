@@ -50,9 +50,22 @@ How a skill, a widget, a service or a compose file for Popcan is written stands 
 | `know` | what is good to know before choosing it |
 | `server.reach` | why it needs the internet, its own files and each shared folder |
 | `goes_with` | other packs it goes well with, and why |
+| `similar` | other packs that do the same job, and how this app differs |
 | `news` | what is new in this version |
 
 Write for somebody who has never run a server, as rule 9 of [RULES.md](RULES.md) says. Say each thing once. Then run `make readme ID=<id>` and read the README as if you had never heard of the app. When something is unclear, change `pack.yaml` and make it again.
+
+**Similar apps.** When another pack here does the same job, name its folder in `similar` and say in one sentence of at most 140 characters how yours differs:
+
+```yaml
+similar:
+  shelves: Catalogue counts every copy of a book; Shelves only lists the titles and needs less memory.
+```
+
+- Somebody reads it while choosing, on the page of your app beside the name of the other. So name both apps, and say what each one is better at. Write what you can show, such as what it does or needs. Words such as "best" or "outdated" help nobody.
+- Name only a true alternative: most people would have one of the two and not both. An app that helps yours belongs into `goes_with`.
+- One side is enough: Popcan shows the pair on both pages, and the sentence only on yours. So leave the other pack alone; its authors can add a sentence of their own.
+- At most four. The check refuses a pack that is not here, and your own.
 
 ## Check it
 
