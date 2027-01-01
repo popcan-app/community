@@ -16,6 +16,7 @@ Shows the shared folders of this server, so that you can put films, music and bo
 
 ## Good to know
 
+- Popcan makes your account when it installs the app. You are the administrator, and the password is in your Stash.
 - Everyone you let in gets an account when they first open it and sees all shared folders. They can add files, but not change or delete any. You can give them more rights in the app.
 - Other apps look into the folders Media/Films, Media/Series, Media/Music, Media/Audiobooks and Media/Podcasts.
 - What you delete here is gone for all apps that use the same folder.

@@ -30,7 +30,7 @@ A pack has only the files it needs, and may have both halves. Any other file at 
 
 Models to begin from:
 
-- [packs/memos](packs/memos): the smallest server app, with nothing to set up.
+- [packs/memos](packs/memos): the smallest server app. Its `setup.yaml` only makes an account for each person.
 - [packs/jellyfin](packs/jellyfin): one with `setup.yaml`, which makes libraries and an account for each person. [packs/freshrss](packs/freshrss) makes the accounts with a program of the app.
 - [packs/audiobookshelf](packs/audiobookshelf): one that asks Popcan who somebody is.
 - [packs/films-and-series](packs/films-and-series): a solution. It has parts, a page for each program and no accounts, files the programs start with, and a `setup.yaml` that joins them with keys Popcan made.
@@ -122,7 +122,9 @@ signin:
 
 - The steps of `person` run as the owner, with the words that `enter` keeps, such as `{token}`. The first step that changes something has to make the account.
 - It has to fail when the name is taken, and leave the account that is there alone. Otherwise somebody would get into the account of another person.
+- If the app takes `Maria` beside `maria`, ask for the name in a `GET` before it, with `has` or `lacks`: a no there means that the name is taken. [packs/mealie/setup.yaml](packs/mealie/setup.yaml) does so.
 - The account must not be an administrator. When the app makes one that is, take that away in a later step.
+- In `oidc`, end `round` with a request that only somebody signed in gets an answer to. Some apps lead back to their page also when the sign-in failed.
 - Never take `oidc` for an app that looks for a name or a mail address at each sign-in, and never an extension of somebody else than the maker. Never switch the password of the app off.
 
 **First settings.** `settings` are things Popcan sets up once, such as a library for a shared folder. `there` finds what the owner has already, and then nothing is touched. `do` makes it, and `check` says that it is done. Set up what everybody needs, and nothing that costs money, sends data away or is a matter of taste.

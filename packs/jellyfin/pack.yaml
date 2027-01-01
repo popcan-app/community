@@ -17,7 +17,6 @@ steps:
 know:
   - Popcan makes your account when it installs the app. You are the administrator, and the password is in your Stash.
   - Everyone else gets an account when they first open the app in Popcan. They see all your films and series and can change nothing in the settings.
-  - If you made an account with the same name yourself, Popcan leaves it alone and says so on the page People. Type its password there, or give it another name in Jellyfin.
 server:
   purpose: films
   words:

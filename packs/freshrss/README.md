@@ -18,7 +18,6 @@ Collects what is new on the sites you follow, on one page without advertising.
 
 - Popcan makes your account when it installs the app. You are the administrator, and the password is in your Stash.
 - Everyone else gets an account when they first open the app in Popcan. Nobody sees the sites and articles of the others.
-- If you made an account with the same name yourself, Popcan leaves it alone and says so on the page People. Type its password there.
 - News apps for phones cannot sign in here yet. Use its page in the browser of your phone instead. The phone in Popcan can open it once the app has an address on the internet.
 
 ## What it may reach

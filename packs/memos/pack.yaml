@@ -2,7 +2,7 @@ format: 1
 version: 3
 name: Memos
 text: Keeps short notes, as quick as a message to yourself.
-news: Everyone you let in gets an account of their own by themselves.
+news: Everyone you let in gets an account of their own by itself.
 authors:
   - github: popcan-app
     name: Popcan

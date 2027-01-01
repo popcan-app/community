@@ -2,7 +2,7 @@ format: 1
 version: 4
 name: Navidrome
 text: Plays your own music in the browser.
-news: Everyone you let in gets an account by themselves, and it looks for new music every night too.
+news: Everyone you let in gets an account by itself, and it looks for new music every night too.
 authors:
   - github: popcan-app
     name: Popcan

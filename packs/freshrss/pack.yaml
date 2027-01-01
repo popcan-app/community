@@ -16,7 +16,6 @@ steps:
 know:
   - Popcan makes your account when it installs the app. You are the administrator, and the password is in your Stash.
   - Everyone else gets an account when they first open the app in Popcan. Nobody sees the sites and articles of the others.
-  - If you made an account with the same name yourself, Popcan leaves it alone and says so on the page People. Type its password there.
 server:
   purpose: news
   words:

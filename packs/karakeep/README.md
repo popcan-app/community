@@ -17,7 +17,7 @@ Keeps links, texts and pictures, and finds them again.
 
 ## Good to know
 
-- The first account is yours and has all rights. Its login and password stay good beside the sign-in with Popcan.
+- Popcan makes your account when it installs the app. You are the administrator, and the password is in your Stash.
 - Everyone you let in gets an account of their own the first time they come. Nobody sees the links of the others.
 - When the page asks for a sign-in, press Popcan. From Popcan it opens without that.
 - The people you let in have no password for it. If the sign-in with Popcan ever fails, you still get in with yours, and they have to wait.

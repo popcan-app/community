@@ -2,7 +2,7 @@ format: 1
 version: 3
 name: Paperless-ngx
 text: Reads your scanned papers, so that you find each one by a word in it.
-news: Everyone you let in signs in with their Popcan. Papers in folders inside the shared folder are read too.
+news: Everyone you let in signs in with their Popcan. It also reads papers in folders inside the one for new papers.
 authors:
   - github: popcan-app
     name: Popcan

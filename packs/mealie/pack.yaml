@@ -2,7 +2,7 @@ format: 1
 version: 4
 name: Mealie
 text: Collects your recipes, plans the week and writes the shopping list.
-news: Everyone you let in gets an account by themselves, and the usual foods and units are there from the start.
+news: Everyone you let in gets an account by itself, and the usual foods and units are there from the start.
 authors:
   - github: popcan-app
     name: Popcan

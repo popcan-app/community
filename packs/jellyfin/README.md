@@ -19,7 +19,6 @@ Plays your films and series in the browser.
 
 - Popcan makes your account when it installs the app. You are the administrator, and the password is in your Stash.
 - Everyone else gets an account when they first open the app in Popcan. They see all your films and series and can change nothing in the settings.
-- If you made an account with the same name yourself, Popcan leaves it alone and says so on the page People. Type its password there, or give it another name in Jellyfin.
 - The Jellyfin apps for phones and TVs cannot sign in here yet. Use its page in the browser of your phone instead. The phone in Popcan can open it once the app has an address on the internet.
 
 ## What it may reach
