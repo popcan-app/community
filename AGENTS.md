@@ -129,7 +129,44 @@ signin:
 
 **First settings.** `settings` are things Popcan sets up once, such as a library for a shared folder. `there` finds what the owner has already, and then nothing is touched. `do` makes it, and `check` says that it is done. Set up what everybody needs, and nothing that costs money, sends data away or is a matter of taste.
 
-**Steps.** A step of both is a request, as in `test.json` but without `method` a `GET`, or a `POST` with a `body` or `form`, and without `status` a `200`. Besides:
+**Messages and mail.** An app that can notify people or send mail can do both to Popcan, where the owner reads it. `messages` and `mail` in `setup.yaml` say how it is told to. Each is one block, or a list for a pack of several programs:
+
+```yaml
+messages:
+  heads: {Authorization: "Bearer {token}"}
+  there: {path: /api/notify, has: ['"url":"'], lacks: ['"url":""', '"url":"http://{messages}/message"']}
+  do:
+    - path: /api/notify
+      body: '{"name":"Popcan","url":"http://{messages}/message"}'
+      status: 201
+      unless: {path: /api/notify, has: ['"name":"Popcan"']}
+  check: {path: /api/notify, keep: {id: '"id":([0-9]+),"name":"Popcan"'}}
+  try: {method: POST, path: "/api/notify/{id}/test", status: 204}
+mail:
+  set:
+    web:
+      SMTP_HOST: $PopcanMailHost
+      SMTP_PORT: $PopcanMailPort
+      SMTP_FROM: $PopcanMailFrom
+```
+
+| Field | What |
+| --- | --- |
+| `at`, `with`, `heads` | as in a setting |
+| `set` | variables for the services, for an app that is set up by them |
+| `there` | finds what the owner has set up already, and then nothing is touched. It is asked every time, so it must not say yes to what Popcan wrote. Leave it out where the app has a list with room for both |
+| `do` | tells the app. `unless` in a step is a question before it: when it is answered as described, the step is left out |
+| `check` | says that it is done. It is asked first, and what it keeps is known to `try` |
+| `try` | has the app send a test. Only what arrives proves that it works |
+
+- `{messages}` is the address for messages with its port. Popcan takes what an app sends to Gotify (`/message`), to Apprise (`/notify`) and through a webhook with the fields `title`, `message` and `priority`. `priority` from 8 on, or `popcan://important` for Apprise, is an important message.
+- The mail server is `popcan.internal`, port 9003, without a name, a password or encryption. `{ownermail}` is the address of the owner there. Give the owner's account that address only when it has none, and give the accounts of `person` `{mail}`.
+- Switch on what somebody wants to know without having asked: something arrived, something broke. Leave out what happens all day, and say under `know` where to change it.
+- Nothing of the mail leaves the server. Say so under `know`, and leave `mail` out when the app would then offer people something that does not happen, such as sending documents.
+- Do everything twice with the real app and look that there is one entry, not two. Without a `try` Popcan says that it waits for the first message.
+- [packs/mealie/setup.yaml](packs/mealie/setup.yaml) has both blocks, [packs/films-and-series/setup.yaml](packs/films-and-series/setup.yaml) a list, [packs/nextcloud/setup.yaml](packs/nextcloud/setup.yaml) a program of the app.
+
+**Steps.** A step of all these is a request, as in `test.json` but without `method` a `GET`, or a `POST` with a `body` or `form`, and without `status` a `200`. Besides:
 
 | Step | What it does |
 | --- | --- |
