@@ -31,7 +31,8 @@ A pack has only the files it needs, and may have both halves. Any other file at 
 Models to begin from:
 
 - [packs/memos](packs/memos): the smallest server app, with nothing to set up.
-- [packs/audiobookshelf](packs/audiobookshelf): one with `setup.yaml`, which makes libraries and lets people sign in with Popcan. [packs/jellyfin](packs/jellyfin) has a short one.
+- [packs/jellyfin](packs/jellyfin): one with `setup.yaml`, which makes libraries and an account for each person. [packs/freshrss](packs/freshrss) makes the accounts with a program of the app.
+- [packs/audiobookshelf](packs/audiobookshelf): one that asks Popcan who somebody is.
 - [packs/films-and-series](packs/films-and-series): a solution. It has parts, a page for each program and no accounts, files the programs start with, and a `setup.yaml` that joins them with keys Popcan made.
 - [testdata/example](testdata/example/packs/com-greenleaf-example): a whole pack for an invented phone app.
 
@@ -102,7 +103,41 @@ x-popcan:
 
 **Folders.** `x-popcan.folders` names folders inside a mounted shared one that have to be there before the start, by their agreed names.
 
-`setup.yaml` has `signin`, how people get in with their Popcan, and `settings`, what Popcan sets up once. A setting asks with `check` whether it is done, and leaves alone what `there` finds.
+**Everybody has an account of their own.** `signin` in `setup.yaml` says how the people the owner lets in get one, so that nobody types a password. An app without accounts (`first: none`) has none. Otherwise there are two ways:
+
+| `way` | For | What you write |
+| --- | --- | --- |
+| `accounts` | most apps | `person`: the steps that make an account with the words `{login}`, `{password}`, `{name}` and `{mail}`. Popcan signs the person in with `enter` of `test.json` |
+| `oidc` | an app that has OpenID Connect built in and holds an account by its subject | how to switch it on, one sign-in step by step, and who is signed in then |
+
+```yaml
+signin:
+  way: accounts
+  person:
+    - path: /api/users
+      heads: {Authorization: "Bearer {token}"}
+      body: '{"username":"{login}","password":"{password}","role":"user"}'
+      status: 201
+```
+
+- The steps of `person` run as the owner, with the words that `enter` keeps, such as `{token}`. The first step that changes something has to make the account.
+- It has to fail when the name is taken, and leave the account that is there alone. Otherwise somebody would get into the account of another person.
+- The account must not be an administrator. When the app makes one that is, take that away in a later step.
+- Never take `oidc` for an app that looks for a name or a mail address at each sign-in, and never an extension of somebody else than the maker. Never switch the password of the app off.
+
+**First settings.** `settings` are things Popcan sets up once, such as a library for a shared folder. `there` finds what the owner has already, and then nothing is touched. `do` makes it, and `check` says that it is done. Set up what everybody needs, and nothing that costs money, sends data away or is a matter of taste.
+
+**Steps.** A step of both is a request, as in `test.json` but without `method` a `GET`, or a `POST` with a `body` or `form`, and without `status` a `200`. Besides:
+
+| Step | What it does |
+| --- | --- |
+| `merge: {path, put, with, when}` | reads a JSON document, lays `with` over it and sends all of it back |
+| `run: {service, user, args, input, exit}` | starts a program of the app in the container of that service, without a shell. `exit` has its good codes, `[0]` if left out |
+| `{from: word, keep: {...}}` | takes a part out of a word |
+
+`has`, `lacks` and `keep` read the answer, or what the program printed. Everybody on the server can read `args`, so a password goes into `input` alone: [packs/freshrss/setup.yaml](packs/freshrss/setup.yaml) shows it. `{login}` never stands inside the text of a script. Read in the source of the app, at the version of your image, what a request or a program does; do not guess. All fields, and a whole sample for `oidc`, are in Popcan's guide.
+
+The check says when a pack has no `signin` or no `settings`. That is no refusal: if the app cannot do better, say under `know` what people have to do themselves.
 
 `test.json` tells a machine how to use the app. It holds lists of requests, sent in their order:
 
