@@ -49,3 +49,11 @@ A README written by hand said other sizes and less than the header, and nobody s
 ## 12. One pack may be a solution (2026-12-31)
 
 Some programs are only useful together and need each other's keys. As packs of their own people would have to join them by hand. They are one pack with parts that can be switched on and off. The three questions in RULES.md say where the line is.
+
+## 13. A solution has an icon of its own (2027-01-01, amends 6)
+
+Several programs have several logos, and the logo of one would say that the pack is that program. So the icon of a solution is drawn for it, without any of them. It is under the licence of this repository and has no line in `from` or NOTICE.
+
+## 14. Films and series brings no sources (2027-01-01)
+
+The programs in `films-and-series` are often used for what people may not have. The pack adds no search source, no account and no list, says that people answer for what they fetch, and has both ways to download off until somebody chooses one. Programs that get around a lock or a captcha stay out. Its three programs that count their use for their makers are told not to.

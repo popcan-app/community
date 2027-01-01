@@ -21,6 +21,7 @@ Other people made these packs. Checks and a person find many mistakes, but not e
 
 ### Films
 
+- [Films and series](packs/films-and-series/README.md): Looks for the films and series you want, fetches them and puts them in order. With parts: Series, Films, Torrents, Usenet.
 - [Jellyfin](packs/jellyfin/README.md): Plays your films and series in the browser.
 
 ### Files

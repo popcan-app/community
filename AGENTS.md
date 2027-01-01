@@ -32,6 +32,7 @@ Models to begin from:
 
 - [packs/memos](packs/memos): the smallest server app, with nothing to set up.
 - [packs/audiobookshelf](packs/audiobookshelf): one with `setup.yaml`, which makes libraries and lets people sign in with Popcan. [packs/jellyfin](packs/jellyfin) has a short one.
+- [packs/films-and-series](packs/films-and-series): a solution. It has parts, a page for each program and no accounts, files the programs start with, and a `setup.yaml` that joins them with keys Popcan made.
 - [testdata/example](testdata/example/packs/com-greenleaf-example): a whole pack for an invented phone app.
 
 How a skill, a widget, a service or a compose file for Popcan is written stands in one place, Popcan's own guide: ask Popcan for `skills_guide`.
@@ -87,7 +88,17 @@ x-popcan:
 
 `needs: [a, b]` says that at least one of these parts has to be on. `$PopcanPart_lending` is `true` or `false`, for a program that must be told.
 
-**Pages.** A solution may have a page for each program: `x-popcan.first: none`, and `x-popcan.pages` with the service, its `port` and a `title`. Only programs whose own sign-in can be switched off may do that: Popcan is the lock then. `at` in a request of `test.json` or in a setting names the service whose page it asks.
+**Pages.** A solution may have a page for each program:
+
+```yaml
+x-popcan:
+  first: none
+  web: {service: catalogue, port: 8080, title: Catalogue}
+  pages:
+    lending: {port: 8081, title: Lending}
+```
+
+`first: none` says that the app has no accounts, and `pages` needs it. Popcan is the only lock then, so do that only with programs whose own sign-in can be switched off. Whoever is let in can change everything; the README says so by itself. A program that answers only to its own name gets that name as `host`. `at: lending`, in a setting or in a request of `test.json`, asks the page of that service; without it the main page is asked.
 
 **Folders.** `x-popcan.folders` names folders inside a mounted shared one that have to be there before the start, by their agreed names.
 
@@ -122,7 +133,7 @@ A request has:
 
 1. Fork this repository at GitHub, with the branch `main` alone, and clone your fork.
 2. `git switch -c pack/<id>-<version>`, one pack on a branch.
-3. Put the pack into `packs/<id>/`, then run `make readme ID=<id>` and `make pack ID=<id>`. Once, add `cla/<login>.md` as [CONTRIBUTING.md](CONTRIBUTING.md) shows. An icon is named in `from` with the words "The picture icon.webp"; the lists in [README.md](README.md) and [NOTICE](NOTICE) are the keeper's.
+3. Put the pack into `packs/<id>/`, then run `make readme ID=<id>` and `make pack ID=<id>`. Once, add `cla/<login>.md` as [CONTRIBUTING.md](CONTRIBUTING.md) shows. An icon from a collection is named in `from` with the words "The picture icon.webp"; one you drew yourself needs no line there. The lists in [README.md](README.md) and [NOTICE](NOTICE) are the keeper's.
 4. Commit with one line, such as `feat: FreshRSS` or `fix: parcels reads version 8.10`, and push the branch to your fork.
 5. Open a pull request against `main` with the same line as its title. The keeper starts the checks after a look at it, so they may wait.
 
