@@ -31,6 +31,7 @@ Other people made these packs. Checks and a person find many mistakes, but not e
 ### Documents
 
 - [Paperless-ngx](packs/paperless/README.md): Reads your scanned papers, so that you find each one by a word in it.
+- [Papra](packs/papra/README.md): Keeps your papers in one quiet place, and finds each one by a word in it.
 
 ### Audiobooks
 
