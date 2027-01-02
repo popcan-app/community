@@ -2,6 +2,6 @@
 # image:  ghcr.io/popcan-app/popcan@sha256:..., one that has the command "popcan pack"
 # runner: the image Popcan runs skills in, without a network
 # commit: the commit of popcan-app/popcan whose machine test installs the server apps
-image = ghcr.io/popcan-app/popcan@sha256:ff1f29a32f138873232a49aa6a75e1ad9c21d100e4d0426470d0cd09d12a65a6
+image = ghcr.io/popcan-app/popcan@sha256:4ce1705fdb5d90a8ef327dcbcc40ce25cab1be386ba5779a4915410d6b627cc1
 runner = ghcr.io/popcan-app/agents@sha256:b44cbdec124fba7efd37201fd35d6ba174f8a28577a3efc0c6d1b7c5bdbcd016
-commit = dcee4169486b4d305e2544b093d8946edb0ddeeb
+commit = ab09c9220bc75eacc366ecc0d1167ff108529c55
